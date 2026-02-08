@@ -1,0 +1,68 @@
+{
+  "name": "@licenseos/node-sdk",
+  "version": "1.0.0",
+  "description": "Official Node.js/TypeScript SDK for LicenseOS license management",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "license",
+    "licensing",
+    "license-management",
+    "software-licensing",
+    "activation",
+    "licenseos"
+  ],
+  "author": "LicenseOS",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/licenseos/node-sdk"
+  },
+  "homepage": "https://docs.licenseos.com/sdks/node",
+  "bugs": {
+    "url": "https://github.com/licenseos/node-sdk/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "peerDependencies": {
+    "node-machine-id": "^1.1.12"
+  },
+  "peerDependenciesMeta": {
+    "node-machine-id": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.3.0",
+    "vitest": "^2.0.0"
+  }
+}
