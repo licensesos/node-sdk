@@ -1,5 +1,5 @@
 // Core client
-export { LicenseOSClient } from './client.js';
+export { LicensesOSClient } from './client.js';
 
 // Offline validation
 export { OfflineValidator } from './offline-validator.js';
@@ -8,7 +8,7 @@ export { OfflineValidator } from './offline-validator.js';
 export { getMachineId, getMachineIdSync } from './machine-id.js';
 
 // Error classes
-export { LicenseOSError, ApiError, NetworkError } from './errors.js';
+export { LicensesOSError, ApiError, NetworkError } from './errors.js';
 
 // Result classes
 export {
@@ -23,7 +23,7 @@ export {
 
 // Type exports
 export type {
-  LicenseOSClientConfig,
+  LicensesOSClientConfig,
   ApiEnvelope,
   ValidationResponseData,
   ValidationLicenseData,

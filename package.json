@@ -1,7 +1,7 @@
 {
-  "name": "@licenseos/node-sdk",
+  "name": "@licensesos/node-sdk",
   "version": "1.0.0",
-  "description": "Official Node.js/TypeScript SDK for LicenseOS license management",
+  "description": "Official Node.js/TypeScript SDK for LicensesOS license management",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
@@ -38,7 +38,7 @@
     "activation",
     "licenseos"
   ],
-  "author": "LicenseOS",
+  "author": "LicensesOS",
   "license": "MIT",
   "repository": {
     "type": "git",

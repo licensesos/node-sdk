@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { LicenseOSClient } from '../src/client.js';
+import { LicensesOSClient } from '../src/client.js';
 import { ApiError, NetworkError } from '../src/errors.js';
 import { ValidationResult } from '../src/results/validation-result.js';
 import { ActivationResult } from '../src/results/activation-result.js';
@@ -34,13 +34,13 @@ const BASE_URL = 'https://api.test.com';
 // ---------------------------------------------------------------------------
 // Constructor
 // ---------------------------------------------------------------------------
-describe('LicenseOSClient constructor', () => {
+describe('LicensesOSClient constructor', () => {
   it('throws if apiKey is empty', () => {
-    expect(() => new LicenseOSClient('')).toThrow('apiKey is required');
+    expect(() => new LicensesOSClient('')).toThrow('apiKey is required');
   });
 
   it('strips trailing slashes from baseUrl', () => {
-    const client = new LicenseOSClient(API_KEY, { baseUrl: 'https://api.test.com///' });
+    const client = new LicensesOSClient(API_KEY, { baseUrl: 'https://api.test.com///' });
     // Validate by making a request and checking the URL
     mockFetchResponse({ success: true, data: { valid: true } });
     client.validate('key');
@@ -52,7 +52,7 @@ describe('LicenseOSClient constructor', () => {
 // ---------------------------------------------------------------------------
 // Static helpers
 // ---------------------------------------------------------------------------
-describe('LicenseOSClient.normalizeDomain', () => {
+describe('LicensesOSClient.normalizeDomain', () => {
   it.each([
     ['https://www.Example.Com:8080/path?q=1', 'example.com'],
     ['http://WWW.test.org/', 'test.org'],
@@ -63,50 +63,50 @@ describe('LicenseOSClient.normalizeDomain', () => {
     ['localhost:3000', 'localhost'],
     ['http://sub.domain.com:443/foo/bar', 'sub.domain.com'],
   ])('normalizes "%s" to "%s"', (input, expected) => {
-    expect(LicenseOSClient.normalizeDomain(input)).toBe(expected);
+    expect(LicensesOSClient.normalizeDomain(input)).toBe(expected);
   });
 });
 
-describe('LicenseOSClient.shouldAllowPremium', () => {
+describe('LicensesOSClient.shouldAllowPremium', () => {
   it('returns true for active license within grace period', () => {
     const cachedAt = Math.floor(Date.now() / 1000) - 100; // 100s ago
-    expect(LicenseOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt })).toBe(true);
+    expect(LicensesOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt })).toBe(true);
   });
 
   it('returns false for non-active status', () => {
     const cachedAt = Math.floor(Date.now() / 1000);
-    expect(LicenseOSClient.shouldAllowPremium({ status: 'expired', cached_at: cachedAt })).toBe(false);
-    expect(LicenseOSClient.shouldAllowPremium({ status: 'revoked', cached_at: cachedAt })).toBe(false);
-    expect(LicenseOSClient.shouldAllowPremium({ cached_at: cachedAt })).toBe(false);
+    expect(LicensesOSClient.shouldAllowPremium({ status: 'expired', cached_at: cachedAt })).toBe(false);
+    expect(LicensesOSClient.shouldAllowPremium({ status: 'revoked', cached_at: cachedAt })).toBe(false);
+    expect(LicensesOSClient.shouldAllowPremium({ cached_at: cachedAt })).toBe(false);
   });
 
   it('returns false when cache is too old', () => {
     // 12h cache + 48h grace = 60h = 216000 seconds
     const cachedAt = Math.floor(Date.now() / 1000) - 300_000; // ~83 hours ago
-    expect(LicenseOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt })).toBe(false);
+    expect(LicensesOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt })).toBe(false);
   });
 
   it('returns true at the boundary of cache + grace', () => {
     // Exactly at 12h + 48h = 216000 seconds
     const cachedAt = Math.floor(Date.now() / 1000) - 216_000;
-    expect(LicenseOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt })).toBe(true);
+    expect(LicensesOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt })).toBe(true);
   });
 
   it('accepts custom grace TTL', () => {
     // 12h cache + 0 grace = 43200 seconds
     const cachedAt = Math.floor(Date.now() / 1000) - 50_000; // >12h ago
-    expect(LicenseOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt }, 0)).toBe(false);
+    expect(LicensesOSClient.shouldAllowPremium({ status: 'active', cached_at: cachedAt }, 0)).toBe(false);
   });
 });
 
 // ---------------------------------------------------------------------------
 // API methods
 // ---------------------------------------------------------------------------
-describe('LicenseOSClient API methods', () => {
-  let client: LicenseOSClient;
+describe('LicensesOSClient API methods', () => {
+  let client: LicensesOSClient;
 
   beforeEach(() => {
-    client = new LicenseOSClient(API_KEY, { baseUrl: BASE_URL });
+    client = new LicensesOSClient(API_KEY, { baseUrl: BASE_URL });
   });
 
   afterEach(() => {

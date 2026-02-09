@@ -1,5 +1,5 @@
 import type {
-  LicenseOSClientConfig,
+  LicensesOSClientConfig,
   ApiEnvelope,
   ValidationResponseData,
   ActivationResponseData,
@@ -20,16 +20,16 @@ const DEFAULT_BASE_URL = 'https://api.licenseos.com';
 const DEFAULT_TIMEOUT = 30_000;
 
 /**
- * Official LicenseOS API client for Node.js.
+ * Official LicensesOS API client for Node.js.
  *
  * Uses native `fetch` (Node 18+) with no runtime dependencies.
  */
-export class LicenseOSClient {
+export class LicensesOSClient {
   private readonly apiKey: string;
   private readonly baseUrl: string;
   private readonly timeout: number;
 
-  constructor(apiKey: string, config?: LicenseOSClientConfig) {
+  constructor(apiKey: string, config?: LicensesOSClientConfig) {
     if (!apiKey) {
       throw new Error('apiKey is required');
     }
@@ -53,7 +53,7 @@ export class LicenseOSClient {
     const payload: Record<string, unknown> = { license_key: licenseKey };
 
     if (identifier !== undefined) {
-      payload.identifier = LicenseOSClient.normalizeDomain(identifier);
+      payload.identifier = LicensesOSClient.normalizeDomain(identifier);
     }
 
     if (metadata !== undefined && Object.keys(metadata).length > 0) {
@@ -79,7 +79,7 @@ export class LicenseOSClient {
   ): Promise<ActivationResult> {
     const payload: Record<string, unknown> = {
       license_key: licenseKey,
-      identifier: LicenseOSClient.normalizeDomain(identifier),
+      identifier: LicensesOSClient.normalizeDomain(identifier),
     };
 
     if (options?.label) {
@@ -108,7 +108,7 @@ export class LicenseOSClient {
   ): Promise<DeactivationResult> {
     const payload = {
       license_key: licenseKey,
-      identifier: LicenseOSClient.normalizeDomain(identifier),
+      identifier: LicensesOSClient.normalizeDomain(identifier),
     };
 
     const data = await this.request<DeactivationResponseData>(
@@ -187,7 +187,7 @@ export class LicenseOSClient {
    * - Strips path, port, and www. prefix
    *
    * @example
-   * LicenseOSClient.normalizeDomain('https://WWW.Example.Com:8080/path') // 'example.com'
+   * LicensesOSClient.normalizeDomain('https://WWW.Example.Com:8080/path') // 'example.com'
    */
   static normalizeDomain(input: string): string {
     let domain = input.toLowerCase().trim();
@@ -240,7 +240,7 @@ export class LicenseOSClient {
   // ---------------------------------------------------------------------------
 
   /**
-   * Make an authenticated HTTP request to the LicenseOS API.
+   * Make an authenticated HTTP request to the LicensesOS API.
    *
    * - Adds Authorization header and JSON content type.
    * - Uses AbortController for request timeouts.
@@ -287,7 +287,7 @@ export class LicenseOSClient {
           );
         }
         throw new NetworkError(
-          `Failed to connect to LicenseOS API: ${error.message}`,
+          `Failed to connect to LicensesOS API: ${error.message}`,
           error,
         );
       }

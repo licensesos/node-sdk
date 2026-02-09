@@ -1,8 +1,8 @@
 /**
- * Configuration options for the LicenseOS client.
+ * Configuration options for the LicensesOS client.
  */
-export interface LicenseOSClientConfig {
-  /** Base URL of the LicenseOS API. Defaults to 'https://api.licenseos.com'. */
+export interface LicensesOSClientConfig {
+  /** Base URL of the LicensesOS API. Defaults to 'https://api.licenseos.com'. */
   baseUrl?: string;
   /** Request timeout in milliseconds. Defaults to 30000 (30 seconds). */
   timeout?: number;

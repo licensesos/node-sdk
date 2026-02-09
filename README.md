@@ -1,6 +1,6 @@
 # @licenseos/node-sdk
 
-Official Node.js/TypeScript SDK for [LicenseOS](https://licenseos.com) -- software license management, validation, activation, and usage metering.
+Official Node.js/TypeScript SDK for [LicensesOS](https://licenseos.com) -- software license management, validation, activation, and usage metering.
 
 ## Installation
 
@@ -13,9 +13,9 @@ Requires Node.js 18 or higher. Zero runtime dependencies (uses native `fetch` an
 ## Quick Start
 
 ```typescript
-import { LicenseOSClient } from '@licenseos/node-sdk';
+import { LicensesOSClient } from '@licenseos/node-sdk';
 
-const client = new LicenseOSClient('your-api-key');
+const client = new LicensesOSClient('your-api-key');
 
 const result = await client.validate('XXXX-XXXX-XXXX-XXXX');
 
@@ -31,7 +31,7 @@ if (result.isValid()) {
 The client constructor accepts an API key (required) and an optional configuration object:
 
 ```typescript
-const client = new LicenseOSClient('your-api-key', {
+const client = new LicensesOSClient('your-api-key', {
   baseUrl: 'https://api.licenseos.com', // default
   timeout: 30_000,                      // request timeout in ms, default 30s
 });
@@ -367,7 +367,7 @@ const id = getMachineIdSync();
 
 ## Error Handling
 
-The SDK throws two error types, both extending `LicenseOSError`:
+The SDK throws two error types, both extending `LicensesOSError`:
 
 - **`ApiError`** -- The API returned a non-2xx response with an error body. Has `code` (machine-readable string like `LICENSE_NOT_FOUND`) and `statusCode` (HTTP status).
 - **`NetworkError`** -- A network-level failure occurred (timeout, DNS resolution, connection refused). Has an optional `cause` with the underlying error.
@@ -406,12 +406,12 @@ Note: The `validate()` method does **not** throw for invalid licenses. An invali
 The SDK automatically normalizes domain/URL identifiers before sending them to the API. The static method is also available for direct use:
 
 ```typescript
-import { LicenseOSClient } from '@licenseos/node-sdk';
+import { LicensesOSClient } from '@licenseos/node-sdk';
 
-LicenseOSClient.normalizeDomain('https://WWW.Example.Com:8080/path');
+LicensesOSClient.normalizeDomain('https://WWW.Example.Com:8080/path');
 // Returns: 'example.com'
 
-LicenseOSClient.normalizeDomain('HTTP://blog.example.com/');
+LicensesOSClient.normalizeDomain('HTTP://blog.example.com/');
 // Returns: 'blog.example.com'
 ```
 
@@ -425,7 +425,7 @@ Normalization rules:
 For resilience when the API is unreachable, cache the validation status and timestamp, then use `shouldAllowPremium()` to decide if the cached result is still trustworthy:
 
 ```typescript
-import { LicenseOSClient } from '@licenseos/node-sdk';
+import { LicensesOSClient } from '@licenseos/node-sdk';
 
 // After a successful validation, cache the state
 const cachedState = {
@@ -436,7 +436,7 @@ saveToStorage(cachedState);
 
 // Later, when the API is unreachable
 const state = loadFromStorage();
-if (LicenseOSClient.shouldAllowPremium(state)) {
+if (LicensesOSClient.shouldAllowPremium(state)) {
   // Cache is fresh enough -- allow premium features
   enablePremium();
 } else {
@@ -449,10 +449,10 @@ The default grace period is 48 hours beyond the 12-hour cache TTL (60 hours tota
 
 ```typescript
 // Custom grace period: 24 hours (in seconds)
-LicenseOSClient.shouldAllowPremium(state, 86_400);
+LicensesOSClient.shouldAllowPremium(state, 86_400);
 
 // No grace period -- strict 12-hour cache TTL only
-LicenseOSClient.shouldAllowPremium(state, 0);
+LicensesOSClient.shouldAllowPremium(state, 0);
 ```
 
 ## TypeScript
@@ -461,7 +461,7 @@ The SDK is written in TypeScript and ships with full type definitions. All respo
 
 ```typescript
 import type {
-  LicenseOSClientConfig,
+  LicensesOSClientConfig,
   ValidationResponseData,
   ValidationLicenseData,
   ActivationDetailData,

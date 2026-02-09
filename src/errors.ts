@@ -1,10 +1,10 @@
 /**
- * Base error class for all LicenseOS SDK errors.
+ * Base error class for all LicensesOS SDK errors.
  */
-export class LicenseOSError extends Error {
+export class LicensesOSError extends Error {
   constructor(message: string) {
     super(message);
-    this.name = 'LicenseOSError';
+    this.name = 'LicensesOSError';
     // Restore prototype chain (required for extending built-ins in TS)
     Object.setPrototypeOf(this, new.target.prototype);
   }
@@ -13,7 +13,7 @@ export class LicenseOSError extends Error {
 /**
  * Thrown when the API returns a non-2xx response with an error body.
  */
-export class ApiError extends LicenseOSError {
+export class ApiError extends LicensesOSError {
   /** Machine-readable error code from the API (e.g. 'LICENSE_NOT_FOUND'). */
   public readonly code: string;
   /** HTTP status code of the response. */
@@ -30,7 +30,7 @@ export class ApiError extends LicenseOSError {
 /**
  * Thrown when a network-level failure occurs (timeout, DNS, connection refused, etc.).
  */
-export class NetworkError extends LicenseOSError {
+export class NetworkError extends LicensesOSError {
   public override readonly cause?: Error;
 
   constructor(message: string, cause?: Error) {

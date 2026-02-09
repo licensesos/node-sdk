@@ -1,24 +1,24 @@
 import { describe, it, expect } from 'vitest';
-import { LicenseOSError, ApiError, NetworkError } from '../src/errors.js';
+import { LicensesOSError, ApiError, NetworkError } from '../src/errors.js';
 
-describe('LicenseOSError', () => {
+describe('LicensesOSError', () => {
   it('is an instance of Error', () => {
-    const err = new LicenseOSError('test');
+    const err = new LicensesOSError('test');
     expect(err).toBeInstanceOf(Error);
-    expect(err).toBeInstanceOf(LicenseOSError);
+    expect(err).toBeInstanceOf(LicensesOSError);
   });
 
   it('has the correct name and message', () => {
-    const err = new LicenseOSError('something broke');
-    expect(err.name).toBe('LicenseOSError');
+    const err = new LicensesOSError('something broke');
+    expect(err.name).toBe('LicensesOSError');
     expect(err.message).toBe('something broke');
   });
 });
 
 describe('ApiError', () => {
-  it('extends LicenseOSError', () => {
+  it('extends LicensesOSError', () => {
     const err = new ApiError('License not found', 'LICENSE_NOT_FOUND', 404);
-    expect(err).toBeInstanceOf(LicenseOSError);
+    expect(err).toBeInstanceOf(LicensesOSError);
     expect(err).toBeInstanceOf(ApiError);
     expect(err).toBeInstanceOf(Error);
   });
@@ -33,9 +33,9 @@ describe('ApiError', () => {
 });
 
 describe('NetworkError', () => {
-  it('extends LicenseOSError', () => {
+  it('extends LicensesOSError', () => {
     const err = new NetworkError('timeout');
-    expect(err).toBeInstanceOf(LicenseOSError);
+    expect(err).toBeInstanceOf(LicensesOSError);
     expect(err).toBeInstanceOf(NetworkError);
     expect(err).toBeInstanceOf(Error);
   });
