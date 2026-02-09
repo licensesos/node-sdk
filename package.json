@@ -42,11 +42,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/licenseos/node-sdk"
+    "url": "https://github.com/licensesos/node-sdk"
   },
-  "homepage": "https://docs.licenseos.com/sdks/node",
+  "homepage": "https://docs.licensesos.com/sdks/node",
   "bugs": {
-    "url": "https://github.com/licenseos/node-sdk/issues"
+    "url": "https://github.com/licensesos/node-sdk/issues"
   },
   "engines": {
     "node": ">=18.0.0"
