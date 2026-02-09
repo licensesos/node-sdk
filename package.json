@@ -38,7 +38,7 @@
     "activation",
     "licenseos"
   ],
-  "author": "LicensesOS",
+  "author": "LicensesOS <support@licensesos.com>",
   "license": "MIT",
   "repository": {
     "type": "git",
